@@ -7,6 +7,8 @@ from player import Player
 
 
 
+
+
 def main():
     print(F"Starting Asteroids with pygame version: {pygame.version.ver} Screen width: {SCREEN_WIDTH} Screen height: {SCREEN_HEIGHT}")
 
@@ -14,6 +16,7 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0
+    
     
     player_one = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     
@@ -25,11 +28,10 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
+        player_one.update(dt)
         player_one.draw(screen)
         pygame.display.flip()
-        milliseconds = clock.tick(60)
-        dt += milliseconds / 1000
-       
+        dt = clock.tick(60) / 1000
         
 
     
